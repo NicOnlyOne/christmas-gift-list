@@ -1,0 +1,91 @@
+/* Patchwork Dashboard components. Everything comes from tokens.css. */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--np-table); color: var(--np-ink); font: 500 var(--np-text)/1.45 var(--np-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--np-ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.np-header { display: flex; align-items: center; justify-content: space-between; gap: var(--np-3); max-width: 1320px; margin: 0 auto; padding: 22px var(--np-4); }
+.np-logo { display: flex; align-items: center; gap: 12px; font: 400 25px/1 var(--np-serif); text-decoration: none; }
+.np-logo svg { width: 34px; height: 34px; }
+.np-nav { display: flex; gap: 22px; }
+.np-nav a { padding: 10px 2px; text-decoration: none; font-weight: 700; border-bottom: 3px dashed transparent; white-space: nowrap; }
+.np-nav a:hover { border-color: var(--np-seam); }
+.np-nav a[aria-current] { border-color: var(--np-coral); }
+.np-main { max-width: 1320px; margin: 0 auto; padding: var(--np-2) var(--np-4) var(--np-5); }
+.np-title { overflow-wrap: anywhere; font: 400 var(--np-h1)/1.05 var(--np-serif); letter-spacing: -.015em; text-wrap: balance; }
+.np-h2 { font: 400 var(--np-h2)/1.15 var(--np-serif); }
+.np-lead { margin-top: 8px; color: var(--np-soft); }
+
+/* Buttons: round, with a stitched inner line */
+.np-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: var(--np-round); background: var(--np-ink); color: var(--np-cloth); font-weight: 700; text-decoration: none; white-space: nowrap; outline: 2px dashed #F8FAFE80; outline-offset: -6px; transition: background .15s, transform .12s; }
+.np-button:hover { background: #2C3876; }
+.np-button:active { transform: scale(.97); }
+.np-button:focus-visible { outline: 3px solid var(--np-ink); outline-offset: 3px; }
+.np-button--plain { background: var(--np-cloth); color: var(--np-ink); outline-color: var(--np-seam); }
+.np-button--plain:hover { background: #E9F0FA; }
+.np-button--danger { background: var(--np-cloth); color: var(--np-alert); outline-color: #B3261E66; }
+.np-button--danger:hover { background: var(--np-alert); color: var(--np-cloth); }
+
+/* A panel: a piece of plain cotton with a running stitch just inside its edge */
+.np-panel { position: relative; padding: 30px; border-radius: var(--np-corner); background: var(--np-cloth); box-shadow: var(--np-fold); }
+.np-panel::before { content: ""; position: absolute; inset: 9px; border: var(--np-stitch); border-radius: 3px; pointer-events: none; }
+.np-panel > * { position: relative; }
+
+/* Patches: an SVG block in a habit's cottons. --a is the print, --b the ground. Empty cloth when the day isn't done */
+.np-patch { position: relative; display: block; aspect-ratio: 1; width: 100%; padding: 0; border: 0; border-radius: 2px; background: var(--np-cloth); overflow: hidden; }
+.np-patch::after { content: ""; position: absolute; inset: 4px; border: 1.5px dashed var(--np-seam); border-radius: 1px; pointer-events: none; }
+.np-patch svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.np-patch.is-sewn::after { border-color: #FFFFFF8C; }
+.np-patch.is-sewn.is-new svg { animation: np-sew .4s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes np-sew { from { transform: rotate(-90deg) scale(.3); } }
+button.np-patch:hover { filter: brightness(.95); }
+button.np-patch:focus-visible { z-index: 2; outline-offset: 1px; }
+
+/* The quilt: rows are habits, columns are days, bound in navy */
+.np-quilt { display: grid; gap: 3px; padding: 3px; border: var(--np-binding); border-radius: 8px; background: var(--np-seam); box-shadow: var(--np-fold); }
+.np-days { display: grid; gap: 3px; padding: 0 15px 8px; text-align: center; font-size: var(--np-small); color: var(--np-soft); }
+.np-days b { display: block; color: var(--np-ink); font-weight: 700; }
+.np-days .is-today { padding: 3px 0; border-radius: var(--np-corner); background: var(--np-ink); color: var(--np-cloth); } .np-days .is-today b { color: var(--np-cloth); }
+
+/* On phones, longer quilts scroll inside this */
+.np-scroll { min-width: 0; }
+@media (max-width: 600px) { .np-scroll { overflow-x: auto; margin: 0 -16px; padding: 0 16px 26px; } }
+
+/* Today's list: a swatch, the habit, and a big button to sew it on */
+.np-habit { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 9px 0; }
+.np-habit + .np-habit { border-top: var(--np-stitch); }
+.np-habit__name { font-weight: 700; text-decoration: none; overflow-wrap: anywhere; } a.np-habit__name:hover { text-decoration: underline 2px; text-underline-offset: 3px; }
+.np-habit small { display: block; font-size: var(--np-small); color: var(--np-soft); }
+.np-tick { display: inline-grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 2px dashed var(--np-ink); border-radius: var(--np-round); background: transparent; }
+.np-tick svg { width: 20px; height: 20px; opacity: 0; transform: scale(.5); transition: .2s; }
+.np-tick:hover { background: var(--np-table); }
+.np-tick[aria-pressed="true"] { background: var(--np-ink); border-style: solid; color: var(--np-cloth); } .np-tick[aria-pressed="true"] svg { opacity: 1; transform: none; }
+
+/* Forms */
+.np-field { display: grid; gap: var(--np-1); font-weight: 700; font-size: 15px; }
+.np-input { width: 100%; min-width: 0; min-height: 48px; padding: 0 15px; border: 2px solid var(--np-ink); border-radius: var(--np-corner); background: #FFFFFF; font-weight: 500; font-size: 17px; }
+.np-input::placeholder { color: var(--np-soft); }
+.np-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.np-chip { min-height: 44px; padding: 0 17px; border: 2px solid var(--np-ink); border-radius: var(--np-round); background: transparent; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.np-chip:hover { background: var(--np-cloth); } .np-chip[aria-pressed="true"] { background: var(--np-ink); color: var(--np-cloth); }
+.np-blocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 10px; }
+.np-block { position: relative; display: block; cursor: pointer; } .np-block input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.np-block:has(:checked) .np-patch { box-shadow: 0 0 0 3px var(--np-cloth), 0 0 0 6px var(--np-ink); } .np-block:has(:focus-visible) .np-patch { outline: 3px solid var(--np-coral); outline-offset: 7px; }
+.np-figure b { display: block; font: 400 42px/1 var(--np-serif); } .np-figure span { color: var(--np-soft); font-size: 15px; }
+.np-note { min-height: 25px; font-weight: 700; }
+.np-empty { padding: 30px 12px; text-align: center; color: var(--np-soft); }
+.np-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; } .np-switch input { width: 24px; height: 24px; accent-color: var(--np-ink); flex: none; }
+
+@media (max-width: 760px) {
+  .np-header { flex-wrap: wrap; gap: 4px; padding: 16px 16px 8px; }
+  .np-nav { width: 100%; justify-content: space-between; gap: 8px; }
+  .np-main { padding: 12px 16px 48px; }
+  .np-panel { padding: 24px 22px; }
+  .np-quilt { border-width: 8px; gap: 2px; padding: 2px; } .np-days { gap: 2px; padding: 0 10px 6px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,28 @@
+/* Patchwork Dashboard
+   A habit tracker sewn like a quilt: every day done is a patch of printed cotton, every missed one is plain cloth.
+   Fonts: https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Young+Serif&display=swap */
+:root {
+  /* Color: the table, the cloth, six cottons */
+  --np-table: #DCE6F4;        /* the page */
+  --np-cloth: #F8FAFE;        /* plain cotton: empty patches, panels */
+  --np-seam: #B4C4DD;         /* seams and dashed outlines */
+  --np-ink: #1C2552;          /* navy: text, binding, buttons */
+  --np-soft: #4C5680;         /* second text */
+  --np-gold: #F4AE26; --np-coral: #EF6A4E; --np-leaf: #2F8A66; --np-sky: #5FA9E0; --np-plum: #8A4A8F; --np-rose: #F3A9B7;
+  --np-alert: #B3261E;
+  /* Type */
+  --np-serif: "Young Serif", Georgia, serif;
+  --np-sans: "Figtree", system-ui, sans-serif;
+  --np-h1: clamp(34px, 4vw, 54px);
+  --np-h2: 25px;
+  --np-text: 17px;
+  --np-small: 14px;
+  /* Shape: cloth has nearly square corners, buttons are round like buttons */
+  --np-corner: 6px;
+  --np-round: 999px;
+  --np-stitch: 2px dashed var(--np-seam);
+  --np-binding: 12px solid var(--np-ink);
+  --np-fold: 0 24px 40px -22px #1C255266;
+  /* Space */
+  --np-1: 6px; --np-2: 12px; --np-3: 20px; --np-4: 32px; --np-5: 56px;
+}

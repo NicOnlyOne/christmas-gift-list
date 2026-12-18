@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&amp;family=Young+Serif&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer=""></script>
+  <title>Christmas List | Gift dashboard</title>
+</head>
+<body>
+  <header class="np-header" style="padding-block: 16px">
+    <a class="np-logo" href="index.html" aria-label="Christmas List home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="11" fill="#c91f2b"></rect>
+        <path d="M20 7 10 21h6l-4 6h16l-4-6h6L20 7Z" fill="#fff8e8"></path>
+        <path d="M18 26h4v6h-4z" fill="#d99b36"></path>
+        <circle cx="20" cy="11" r="2" fill="#d99b36"></circle>
+      </svg>
+      Christmas List
+    </a>
+    <nav class="np-nav" aria-label="Main navigation">
+      <button type="button" data-view="dashboard" aria-current="page">Gifts</button>
+      <button type="button" data-view="shopping">Shopping list</button>
+      <button type="button" data-view="budget">Budget</button>
+      <button type="button" data-view="archive">Archive</button>
+      <button type="button" id="edit-mode-button">Edit</button>
+    </nav>
+  </header>
+
+  <main class="np-main">
+    <section class="dashboard-view" id="dashboard-view">
+      <div class="topline">
+        <div class="topline__intro">
+          <span class="hero-eyebrow"><span aria-hidden="true">✳</span> A LITTLE HOLIDAY MAGIC</span>
+          <h1 class="np-title" id="page-title">Merry Christmas</h1>
+          <p class="np-lead">And happy Three Kings Day. The best part of the season is making someone feel remembered.</p>
+          <div class="hero-note"><span class="hero-note__dot" aria-hidden="true"></span> Gifts for Christmas and Three Kings Day, all in one place</div>
+        </div>
+        <div class="topline__actions">
+          <button class="np-button" type="button" id="add-gift-button">Add a gift</button>
+          <button class="np-button np-button--plain" type="button" id="print-list-button">Print shopping list</button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-spark hero-spark--one">✦</span>
+          <span class="hero-spark hero-spark--two">✧</span>
+          <span class="hero-orbit"></span>
+          <div class="hero-gift hero-gift--large"><span></span></div>
+          <div class="hero-gift hero-gift--small"><span></span></div>
+          <div class="hero-gift hero-gift--tiny"><span></span></div>
+          <span class="hero-snow hero-snow--one"></span>
+          <span class="hero-snow hero-snow--two"></span>
+          <span class="hero-snow hero-snow--three"></span>
+        </div>
+      </div>
+
+      
+
+      <section class="countdown-grid" aria-label="Holiday countdowns">
+        <article class="countdown-card countdown-card--christmas">
+          <span class="countdown-card__icon" aria-hidden="true">🎄</span>
+          <div>
+            <h2>Christmas Day</h2>
+            <p id="christmas-date">December 25</p>
+          </div>
+          <strong id="christmas-countdown" aria-live="polite">—</strong>
+        </article>
+        <article class="countdown-card countdown-card--kings">
+          <span class="countdown-card__icon" aria-hidden="true">👑</span>
+          <div>
+            <h2>Three Kings Day</h2>
+            <p id="kings-date">January 6</p>
+          </div>
+          <strong id="kings-countdown" aria-live="polite">—</strong>
+        </article>
+      </section>
+
+
+
+      <section aria-labelledby="gifts-heading">
+        <div class="panel-heading" style="margin-top:26px">
+          <div>
+            <h2 class="np-h2" id="gifts-heading">Gift board</h2>
+            <p>Ideas, bought gifts, and presents ready to wrap or give.</p>
+          </div>
+        </div>
+
+        <div class="gift-controls" aria-label="Gift filters">
+          <label class="np-field search-control">
+            <span class="is-hidden">Search gifts</span>
+            <input class="control-input" id="search-input" type="search" placeholder="Search gifts or descriptions" aria-label="Search gifts or descriptions">
+          </label>
+          <label class="np-field">
+            <span class="is-hidden">Filter by person</span>
+            <select class="control-input" id="person-filter" aria-label="Filter by person"></select>
+          </label>
+          <label class="np-field">
+            <span class="is-hidden">Filter by purchase status</span>
+            <select class="control-input" id="status-filter" aria-label="Filter by purchase status">
+              <option value="all">All purchase statuses</option>
+              <option value="not-bought">Not bought</option>
+              <option value="bought">Bought</option>
+              <option value="wrapped">Wrapped</option>
+            </select>
+          </label>
+          <label class="np-field">
+            <span class="is-hidden">Sort gifts</span>
+            <select class="control-input" id="sort-select" aria-label="Sort gifts">
+              <option value="priority">Sort: Priority</option>
+              <option value="price-low">Price: Low to high</option>
+              <option value="price-high">Price: High to low</option>
+              <option value="newest">Recently added</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="gift-columns" id="gift-columns">
+          <section class="gift-column" aria-labelledby="ideas-title">
+            <div class="gift-column__title">
+              <h2 id="ideas-title">Gift ideas</h2>
+              <span class="count-pill" id="ideas-count">0</span>
+            </div>
+            <div class="gift-stack" id="ideas-list"></div>
+          </section>
+          <section class="gift-column" aria-labelledby="bought-title">
+            <div class="gift-column__title">
+              <h2 id="bought-title">Bought</h2>
+              <span class="count-pill" id="bought-count">0</span>
+            </div>
+            <div class="gift-stack" id="bought-list"></div>
+          </section>
+          <section class="gift-column" aria-labelledby="wrapped-title">
+            <div class="gift-column__title">
+              <h2 id="wrapped-title">Wrapped and ready</h2>
+              <span class="count-pill" id="wrapped-count">0</span>
+            </div>
+            <div class="gift-stack" id="wrapped-list"></div>
+          </section>
+        </div>
+      </section>
+    </section>
+
+    <section class="shopping-view" id="shopping-view" aria-labelledby="shopping-title">
+      <div class="np-panel">
+        <div class="panel-heading">
+          <div>
+            <h1 class="np-title" id="shopping-title" style="font-size:clamp(30px,4vw,44px)">Shopping list</h1>
+            <p>Check off gifts as you find them in the shops.</p>
+          </div>
+          <button class="np-button np-button--plain" type="button" id="shopping-print">Print</button>
+        </div>
+        <div class="shopping-list" id="shopping-list"></div>
+        <p class="share-note">Reservations in this preview are saved on this device. Shared reservations need a published service.</p>
+      </div>
+    </section>
+
+    <section class="finance-view" id="finance-view" aria-labelledby="finance-title">
+      <div class="topline">
+        <div class="topline__intro">
+          <h1 class="np-title" id="finance-title">Gift budget</h1>
+          <p class="np-lead">See planned costs, spending, and budgets for each person.</p>
+        </div>
+      </div>
+
+      <section class="stats finance-stats" aria-label="Gift spending totals">
+        <article class="stat-card">
+          <span class="stat-card__icon" aria-hidden="true">✨</span>
+          <span class="stat-card__label">Estimated total</span>
+          <strong id="stat-estimate">€0</strong>
+          <small>All active gifts, if purchased</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-card__icon" aria-hidden="true">🛍️</span>
+          <span class="stat-card__label">Already spent</span>
+          <strong id="stat-spent">€0</strong>
+          <small>Gifts marked as bought or wrapped</small>
+        </article>
+      </section>
+
+      <section class="np-panel" aria-labelledby="weekly-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 class="np-h2" id="weekly-heading">This week</h2>
+            <p>Gift progress and planned costs, grouped by person.</p>
+          </div>
+          <span class="count-pill" id="weekly-date-range">Last 7 days</span>
+        </div>
+        <div class="weekly-list" id="weekly-list"></div>
+      </section>
+
+      <section class="np-panel finance-budget" aria-labelledby="budget-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 class="np-h2" id="budget-heading">Budget by person</h2>
+            <p>Spent compared with each person’s budget.</p>
+          </div>
+          <button class="small-button" type="button" id="manage-budgets-button">Edit budgets</button>
+        </div>
+        <div class="budget-list" id="budget-list"></div>
+        <details class="manage-people" id="budget-editor">
+          <summary>Set budgets</summary>
+          <form class="people-editor" id="budget-form"></form>
+        </details>
+      </section>
+    </section>
+
+    <section class="archive-view" id="archive-view" aria-labelledby="archive-title">
+      <div class="topline">
+        <div class="topline__intro">
+          <h1 class="np-title" id="archive-title">Gift archive</h1>
+          <p class="np-lead">Keep older holiday gifts out of this year’s board, and restore them whenever you need.</p>
+        </div>
+      </div>
+      <div class="archive-list" id="archive-list"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="editor-backdrop" hidden="">
+    <section class="editor np-panel" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <div class="editor-header">
+        <div>
+          <h2 id="editor-title">Add a gift</h2>
+          <p class="np-lead">Add a product link or fill in the details yourself.</p>
+        </div>
+        <button class="close-button" type="button" id="close-editor" aria-label="Close editor">×</button>
+      </div>
+
+      <form id="gift-form">
+        <input type="hidden" name="id">
+        <input type="hidden" name="imageData">
+        <div class="editor-grid">
+          <label class="np-field full">
+            Gift name
+            <input class="np-input" name="name" required="" maxlength="90" placeholder="For example, a cosy wool scarf">
+          </label>
+          <label class="np-field full">
+            Product page URL
+            <input class="np-input" name="productUrl" type="url" placeholder="https://...">
+          </label>
+          <label class="np-field full">
+            Short description
+            <textarea class="np-input" name="description" maxlength="220" placeholder="A little detail to help everyone recognise the gift"></textarea>
+            <span class="editor-note" id="description-count">Up to 25 words.</span>
+          </label>
+          <label class="np-field">
+            Price (€)
+            <input class="np-input" name="price" type="number" min="0" step="0.01" placeholder="0.00">
+          </label>
+          <label class="np-field">
+            For
+            <select class="np-input" name="person" id="person-select"></select>
+          </label>
+          <div class="full is-hidden" id="new-person-fields">
+            <div class="editor-grid">
+              <label class="np-field">
+                New person’s name
+                <input class="np-input" name="newPerson" maxlength="40" placeholder="Name">
+              </label>
+              <label class="np-field">
+                Budget (€)
+                <input class="np-input" name="newPersonBudget" type="number" min="0" step="0.01" placeholder="80">
+              </label>
+            </div>
+          </div>
+          <label class="np-field">
+            Priority
+            <select class="np-input" name="priority">
+              <option value="1">★ One star</option>
+              <option value="2">★★ Two stars</option>
+              <option value="3">★★★ Three stars</option>
+            </select>
+          </label>
+          <label class="np-field">
+            Gift status
+            <select class="np-input" name="status">
+              <option value="idea">Gift idea</option>
+              <option value="bought">Bought</option>
+              <option value="wrapped">Wrapped and ready</option>
+            </select>
+          </label>
+          <label class="np-field">
+            Shop
+            <input class="np-input" name="shop" maxlength="60" placeholder="Where you bought it">
+          </label>
+          <label class="np-field">
+            Estimated delivery
+            <input class="np-input" name="delivery" type="date">
+          </label>
+          <label class="np-field full">
+            Tracking number (optional)
+            <input class="np-input" name="tracking" maxlength="80" placeholder="Order or tracking reference">
+          </label>
+          <label class="np-field full">
+            Add a product photo
+            <input class="np-input" name="imageFile" type="file" accept="image/*">
+            <span class="editor-note">Or add an image link in the field below. Uploaded images stay on this device.</span>
+          </label>
+          <label class="np-field full">
+            Image URL
+            <input class="np-input" name="imageUrl" type="url" placeholder="https://...">
+          </label>
+        </div>
+
+        <p class="source-note">Product pages are not scraped here. Search shops or images from each gift card, then add the details and photo you choose.</p>
+        <p class="editor-note" id="form-message" role="status"></p>
+        <div class="editor-footer">
+          <button class="small-button small-button--danger is-hidden" type="button" id="archive-gift-button">Archive gift</button>
+          <div class="editor-footer__right">
+            <button class="np-button np-button--plain" type="button" id="cancel-editor">Cancel</button>
+            <button class="np-button" type="submit">Save gift</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <strong>Christmas List</strong>
+        <span>Less rushing, more holiday wonder.</span>
+        <small>Every gift, from the first idea to the final ribbon.</small>
+      </div>
+      <nav class="site-footer__links" aria-label="Footer navigation">
+        <button type="button" data-view="dashboard">Gift board</button>
+        <button type="button" data-view="archive">Archive</button>
+        <a href="https://www.pexels.com" target="_blank" rel="noopener">Photos from Pexels</a>
+      </nav>
+    </div>
+  </footer>
+
+</body></html>
